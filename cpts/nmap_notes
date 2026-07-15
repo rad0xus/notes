@@ -1,0 +1,58 @@
+Notes: Firewall and IDS/IPS prevention
+
+Goal:
+1. Bypass firewall rules
+2. Bypass IDS/IPS rules
+
+Methods:
+1. Fragmentation of packets
+2. Use of decoys
+
+Firewall:
+1. Rules over the network traffic
+
+DNS Proxying
+DNS PORT: 53
+TCP PORT 53: ZONE TRANSFER
++ DMZ (demilitarized zone):
+	--dns-server: specify your own dns server
+	# Company's DNS server is MORE TRUSTED than INTERNET's.
+	
+FILTERED:
+> Can be biased towards certain ports [--source-port]
+> You can CHECK for SYN scan from a DNS source port
+> ncat -nv --source-port 53 <target-ip> <target-port>
+
+IDS:
+Intrusion Detection System
+Detects attacks on system by scanning network
+Analysis using (i)pattern matching (ii) signatures
+Reporting
+
+IPS: 
+What defensive steps to take if attack is detected in the network?
+
+Filtered: FIREWALL
+-> Drop/Ignore (NO RESPONSE)
+	
+-> Reject (EXPLICIT RESPONSE)
+	- TCP packets returned with RST flag
+	- ICMP returned with error codes
+		ERRORS:
+		+ Network Unreachable / Prohibited
+		+ Host Unreachable / Prohibited
+		+ Port Unreachable / Prohibited
+	
+++ TCP ACK Scan : -sA is much harder to filter for firewalls / IDS / IPS systems
+REASON: SYN flag from EXTERNAL NETWORKS are blocked by the firewall
+		ACK flag - we cannot determine whether connection was established from the external network or the internal network
+	- CLOSE / OPEN : returned RST flag 
+
+
+IF BLOCKED
+> USE DECOYS -D RND:<num-of-decoys>
+> -S for defining another source IP address
+> -e (tun0) for defining another interface as VPN tunnel ip?
+"""
+	The spoofed packets are often filtered out by ISPs and routers, even though they come from the same network range. Therefore, we can also specify our VPS servers' IP addresses and use them in combination with "IP ID" manipulation in the IP headers to scan the target.
+"""

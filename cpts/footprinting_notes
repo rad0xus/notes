@@ -1,0 +1,113 @@
+Topic: FTP
+
+Underlying protocol: TCP
+
+Two channels:
+Control Channel : TCP port 21
+Data channel: TCP port 20
+
+Active and Passive modes:
+Active : Client establishes conn via Control Channel informing server its own free port for response
+Limitation of Active: Firewall can be blocking that free port client said.
+Passive: Server tells client which port to communicate on
+Advantage of Passive: Client initiates connection so no firewall issue
+
+FTP Commands and Status Codes:
+Commands:
+ftp <ip> [ANON LOGIN]
+status [STATUS OF vsFTPd]
+debug [TURN ON DEBUG - USE RARE]
+trace [TURN ON PKT TRACE - USE RARE]
+ls -R [RECURSIVE LISTING - CHECK FOR LFI VULN]
+wget -m --no-passive ftp://anonymous:anonymous@<ip> [DOWNLOAD ALL AVAIL FILES, anon:anon mostly means username:password, after fetching from wget, it will create a tree with dir name as ip addr of target server]
+put <file> [UPLOAD FILE - CHECK FOR RCE VULN]
+
+Response Codes:
+220 -> Banner: Desc of service and version
+230 -> Login success
+
+Protocol characterstics: CLEAR-TEXT PROTOCOL, ANONYMOUS-FTP
+
+Implications:
+CLEAR-TEXT PROTOCOL => Possible sniffing.
+ANONYMOUS-FTP => Any user can upload files without password.
+
+Topic: TFTP
+
+Underlying protocol: UDP
+
+Protocol Characterstics: NO-USER-AUTH, READ-WRITE-ONLY-LIMIT
+
+Implications:
+NO-USER-AUTH => Unreliable protocol, no protected login via passwords.
+READ-WRITE-ONLY-LIMIT => Limits access to files only based on read-write permissions.
+
+TFTP Commands:
+connect: sets the remote host, port (optional) for file transfer
+get: remote-host -> local-host file transfer
+put: local-host -> remote-host file transfer
+quit: exit tftp
+status: display current status of tftp, current transfer mode (ascii/binary), conn status, time-out value, etc.
+verbose: display additional info
+
+Topic: SMB
+Underlying protocol: TCP
+
+Use: Access to files, dir, printers, routers, interfaces (network resources), info exchange. In windows, devices with newer versions can communicate with devices of older versions using SMB.
+History: OS/2 Network operating system LAN manager and LAN server -> Windows OS
+Project: SAMBA [USE OF SMB in LINUX-UNIX, CROSS-PLATFORM VIA SMB]
+
+Access rights: 
+ACLs [EXECUTE, READ, FULL-ACCESS]
+ACLs defined based on shares
+
+Samba:
+Implements CIFS (COMMON INTERNET FILE SYSTEM) Protocol - DIALECT OF SMB
+CIFS operates exclusively over TCP port 445
+However, SMB/Samba connections to NetBIOS is typically over TCP 137,138,139
+
+SMB Versions:
+(CIFS) [COMM VIA NETBIOS INTERFACE, SUPPORTED WINDOWS NT 4.0]
+SMB 1 [DIRECT CONN VIA TCP, SUPPORTED WINDOWS 2000]
+SMB 2 [PERFORMANCE UP, MSG SIGNING-CACHING FEATURE, SUPPORTED WINDOWS VISTA, WINDOWS SERVER 2008]
+SMB 2.1 [LOCKING MECHANISMS, SUPPORTED WINDOWS 7, WINDOWS SERVER 2008 R2]
+SMB 3 [MULTICHANNEL CONN, END-TO-END ENCRYPT, REMOTE STORAGE ACCESS, SUPPORTED WINDOWS 8, WINDOWS SERVER 2012]
+----FULL MEMBER OF AD DOMAIN----
+SMB 3.1.1 [INTEGRITY, AES-128 ENCRYPT]
+SMB 4
+----AD DOMAIN CONTROLLER----
+Daemons: smbd (server message block), nmbd (netbios message block)
+
+Workgroup: A workgroup is a group name that identifies an arbitrary collection of computers and their resources on an SMB network
+
+Netbios:
+IBM developed API for networking computers to connect and share data with other computers
+Name registration using netbios name server -> Windows internet name service
+
+Commands:
+smbclient -N -L //<ip>
+smbclient //<ip>/sharename
+!<cmd>
+
+Footprinting:
+nmap doesn't offer much info
+use rpcclient: RPC - remote procedure call.
+
+rpcclient commands:
+rpcclient -U "" <ip>
+srvinfo [SERVER INFO]
+enumdomains [ENUM ALL DOMAINS DEPLOYED IN NETWORK]
+querydominfo [PROVIDES DOMAIN, SERVER, AND USER INFO OF DEPLOYED DOMAINS]
+netshareenumall [ENUMERATES ALL AVAIL SHARES]
+netsharegetinfo [PROVIDES INFO ABOUT SPECIFIC SHARE]
+enumdomusers [ENUM ALL DOM USERS]
+
+## In case enumdomusers is not directly avail we use queryuser which is mostly avail and we carry on bruteforce of rids with queryuser. sometimes this approach gives us those users which are not visible via enumdomusers
+
+queryuser <RID-from-enumdomusers> [INFO ABT SPECIFIC USER -> GIVES GROUP RID]
+querygroup <GROUP-RID>
+
+
+
+
+

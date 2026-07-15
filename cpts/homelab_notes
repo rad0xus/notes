@@ -1,0 +1,86 @@
+Topic: FTP
+
+Common server: vsFTPd
+Config file: /etc/vsftpd.conf
+Deny Access file: /etc/ftpusers
+
+Commands:
+sudo apt install vsftpd
+
+Config:
+listen=NO [RUN FROM INETD OR AS STANDALONE DAEMON]
+listen_ipv6=YES [LISTEN ON IPV6]
+anonymous_enable=NO [ANONYMOUS ACCESS]
+local_enable=YES [ALLOW LOCAL USER LOGIN]
+dirmessage_enable=YES [SHOW AD MSGS / MSG WHEN USER ENTER NEW DIR] *
+use_localtime=YES [USE LOCAL TIME]
+xferlog_enable=YES [ACTIVE LOGGING OF UPLOADS/DOWNLOADS] *
+connect_from_port_20=YES [CONNECT FROM PORT 20]
+secure_chroot_dir=/var/run/vsftpd/empty [NAME OF EMPTY DIR] ? CHROOT, EMPTY DIR
+pam_service_name=vsftpd [THE NAME OF PAM SERVICE VSFTPD WILL USE] ? PAM
+rsa_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem [LOCATION OF RSA CERT FOR SSL ENCRYPT CONN]
+rsa_private_key=/etc/ssl/private/ssl-cert-snakeoil.key
+ssl_enable=NO
+chown_uploads=YES [CHANGE OWNERSHIP OF ANON UPLOADED FILES]
+chown_username=username [USER HAVING OWNERSHIP OF ANON UPLOADED FILES]
+chroot_local_user=YES [PLACE LOCAL USERS INTO THEIR HOME DIR] 
+chroot_list_enable=YES [USE LIST OF LOCAL USERS THAT WILL BE PLACED IN HOME DIR]
+hide_ids=YES [USER/GROUP INFO HIDE ALIAS AS "FTP", UID/GUID REP OVERWRITTEN WITH "FTP"]
+ls_recurse_enable=YES [ALLOW ls -R COMM, VULN]
+
+Anonymous Access Config:
+anonymous_enable=YES [ANON LOGIN]
+anon_upload_enable=YES [ANON FILE UPLOAD]
+anon_mkdir_write_enable=YES [ANON CREATE NEW DIR]
+no_anon_password=YES [ANON LOGIN WITHOUT PASS]
+anon_root=/home/username/ftp [DIR OF ANON]
+write_enable=YES [FTP COMMANDS USAGE: STOR, DELE, RNFR, RNTO, MKD, RMD, APPE, SITE]+
+Labs:
+1. Testing connections through firewalls
+2. Testing routes and auth mechanisms
+3. Anonymous Access settings
+4. hide_ids for anonimity of users to prevent brute force attacks
+5. fail2ban solutions to block ips that showcase brute force behavior
+6. servers with functionality like executing commands can autoexecute malicious scripts and allow LFI vuln, leading to RCE
+
+Topic: SMB
+
+Common server: Samba
+Config file: /etc/samba/smb.conf
+
+Config:
+[sharename] any "sharename" is present in [] braces
+workgroup = WORKGROUP/DOMAIN [WORKGROUP APPEAR WHEN CLIENT QUERY]
+path=/path/here [DIR TO WHICH USER GIVEN ACCESS] *
+server string = STRING [STRING SHOW UP WHEN CONN INIT]
+unix password sync = yes [SYNC UNIX PASS WITH SMB PASS]
+usershare allow guests = yes [ALLOW NON-AUTH USERS TO ACCESS DEFINED SHARE] *
+map to guest = bad user [WHAT TO DO IF USER LOGIN REQ INVALID]
+browseable = yes [SHOULD THIS SHARE BE SHOWN IN LIST OF AVAIL SHARES] *
+guest ok = yes [ALLOW GUEST NO PASS] *
+read only = yes [ALLOW USERS TO READ FILES ONLY] *
+create mask = 0700 [PERM FOR NEW FILES] * 
+directory mask = 0777 *
+enable privileges = yes [PRIV FOR SPECIFIC SID]
+logon script = script.sh [WHAT SCRIPT EXECUTED ON USER LOGIN]*
+magic script = script.sh [WHAT SCRIPT EXECUTED WHEN SCRIPT CLOSED]*
+magic output = script.out [WHERE OUTPUT OF MAGIC SCRIPT STORE] *
+
+Commands:
+sudo systemctl restart smbd
+smbstatus ** 
+
+NTDS.dit: Domain controller keeps tract of users and passwords 
+SAM (security authentication module): authenticate each user when they login for the first time 
+
+Characterstics of conf:
+In individual servers, global settings can be overwritten [VULN]
+With domain-level security samba server acts as a member of Windows Domain. Each domain has at least one domain controller usually Windows NT server providing password auth. Domain controller provides a workgroup with definitive password server
+
+Labs:
+1. Experiment with settings look for man pages for interesting settings
+2. After adjusting /etc/samba/smb.conf restart service command
+
+
+
+
