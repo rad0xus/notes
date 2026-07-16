@@ -81,6 +81,66 @@ Labs:
 1. Experiment with settings look for man pages for interesting settings
 2. After adjusting /etc/samba/smb.conf restart service command
 
+Topic: NFS
+
+Config File: /etc/exports
+
+Options for Hosts:
+ro, sync, async, secure, no_subtree_check, root_squash (*)
+Insecure settings: rw, insecure, nohide, no_root_squash (*)
+root_squash enabled: we cannot edit backup.sh file even as root
+
+Commands:
+echo '/mnt/nfs <ip>/<cidr>(options-for-hosts-and-subnets)' >> /etc/exports
+systemctl restart nfs-kernel-server
+exportfs
+
+Topic: DNS
+
+Common Server: Bind9
+Config file: named.conf
+named.conf => GENERAL SETTINGS OPTIONS | ZONE ENTRIES FOR INDIVIDUAL DOMAINS
+local config files: named.conf.local, named.conf.options, named.conf.log
+Config File Types: local DNS, zone, reverse name resolution {files}
+Reverse name resolution zone file: /etc/bind/db.<last-3-octets-of-domain>
+[FOR FQDN to be resolved from the ip address => DNS SERVER MUST HAVE REVERSE LOOKUP file]
+
+global options and zone options
+global: affect all zones
+zone: affect only assigned zone
+If option is both global and zone specified then zone option precedence
+
+SYNTAX error => SERVFAIL [ENTIRE DNS ZONE RECORD UNUSABLE]
+
+Config:
+allow-query [WHICH HOSTS ALLOWED TO SEND REQ TO DNS SERVER]
+allow-recursion [WHICH HOSTS ALLOWED TO SEND RECURSIVE REQ TO DNS SERVER]
+allow-transfer [WHICH HOSTS ALLOWED TO RECEIVE ZONE TRANSFERS FROM DNS SERVER]
+zone-statistics [COLLECT STATISTICAL DATA OF ALL ZONES]
+
+Slave fetches SOA of "a" zone from master at 'refresh-time' of 1 hour or so, compares serial numbers and if serial number of SOA of master > serial-num of SOA of slave then DATA SETS NO LONGER MATCH.
+Some TLDs -> making zone files for Second Level Domains accessible on two servers is mandatory
+
+
+Labs:
+1. List of vulns targetting Bind9 server => CVEDetails
+2. SecurityTrails list of most popular attacks on DNS server
+3. Configure rndc-key properly [named.conf.local]
+
+Topic: SMTP
+
+Config file: /etc/postfix/main.cf
+
+Config:
+# Open Relay config
+mynetworks = 0.0.0.0/0
+
+Commands: AUTH PLAIN, HELO, MAIL FROM, RCPT TO, DATA, RSET, VRFY, EXPN, NOOP, QUIT
+
+Labs:
+1. Perform Open Relay Attack
+
+
 
 
 

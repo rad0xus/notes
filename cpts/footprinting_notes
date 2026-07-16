@@ -107,6 +107,139 @@ enumdomusers [ENUM ALL DOM USERS]
 queryuser <RID-from-enumdomusers> [INFO ABT SPECIFIC USER -> GIVES GROUP RID]
 querygroup <GROUP-RID>
 
+Topic: NFS
+
+NFS: Is an internet standard that governs the procedures in a distributed file system
+Use: NFS has the same functions as SMB but cannot communicate directly with it. 
+
+Version 2
+Protocol: UDP
+
+Version 3
+Variable file size, error reporting
+
+Version 4
+Kerberos, firewall, NO requirement of portmappers, ACLs supported
+First version to have STATEFUL PROTOCOL
+
+Port: 2049 (UDP/TCP)
+Based on: ONC-RPC Port 111 (XDR data representation)
+Auth : RPC 
+
+Commands:
+showmount -e <ip>
+mkdir target-NFS
+sudo mount -t nfs <ip>:/ ./target-NFS/ -o nolock
+cd target-NFS
+ls -l mnt/nfs/ [USERNAMES and GROUPNAMES]
+ls -n mnt/nfs/ [UIDs and GUIDs]
+cd .. && sudo umount ./target-NFS
+
+Privesc:
+if we have access to the system via SSH and want to read files from another folder that a specific user can read, we would need to upload a shell to the NFS share that has the SUID of that user and then run the shell via the SSH user.
+
+Topic: DNS
+
+Root Nameserver: 13 worldwide, only requested if Authoritative Nameserver doesn't respond
+Authoritative Nameserver: hold authority over a zone, assist in finding specific web servers
+Non-Authoritative Nameserver: collect info on specific DNS zones (recursively/iteratively)
+Caching DNS Server: Auth nameserver determines duration of storage
+Forwarding Server: DNS query from one DNS Server -> Other DNS server
+Resolver: Perform name resolution locally in the computer or router ("NOT!" Authoritative DNS server)
+
+characterstics:
+unencrypted by default
+DNS over TLS = DoT
+DNS over HTTPs = DoH
+DNSCrypt = Network protocol encrypting traffic between computer and nameserver
+
+DNS Records:
+A => IPv4 address of requested domain
+AAAA => IPv6 address of requested domain
+MX => Return Mail servers
+NS => Return Name Servers
+TXT => Info
+CNAME => Alias for a domain. If CNAME record is there, A record of the domain "aliased-to" must be there
+[Eg: www.hackthebox.eu -> hackthebox.eu then CNAME for www.hackthebox.eu and A for hackthebox.eu]
+PTR => reverse lookup [IP addr -> Domain name]
+SOA => Info about DNS Zone and admin contact EMAIL
+
+SOA record located in DNS Zone file
+ONE SOA record precisely
+Atleast ONE NS RECORD
+
+Commands:
+dig soa <domain> [Eg: awsdns-hostmaster.amazon.com -> awsdns-hostmaster@amazon.com for mail]
+dig ns <domain> @<ip> [WHICH OTHER NAMESERVERS ARE KNOWN]
+dig CH TXT version.bind <ip> [CLASS CHAOS TYPE TXT - DIG VERSION QUERY]
+dig any <domain> @<ip> 
+dig axfr <main-domain> @<ip>
+dig axfr <sub-domain> @<ip>
+dnsenum --dnsserver <ip> --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt <domain>
+
+
+Zone Transfer: TCP Port 53 [AXFR - Async Full Transfer Zone]
+All name servers in a company usually have the same zone file.
+Synchronization of zone files happens using zone transfer
+Secret Key: rndc-key [present in /etc/bind/named.conf.local]
+
+master: DNS server that serves as direct source for synchronizing a zone file is called master
+slave: DNS server that obtains zone data from a master is called slave
+Primary nameserver: always a master, holds original data of zone on DNS server of the zone 
+Secondary nameserver: can be both slave/master. used for reliability over primary 
+
+{SMTP + IMAP + POP3 Triad}
+Topic: SMTP 
+
+Principle: Client-Server Protocol
+Email Client -> Mail Server
+Mail Server -> Mail Server [ALLOWED]
+
+TCP Port 25
+New SMTP Servers: TCP Port 587
+STARTTLS Command Used over Port 587: Encryption
+Authentication: At the beginning [CLIENT -> USERNAME & PASSWORD]
+Authorization: SPAM prevention - only authorized users can send emails
+[PROTOCOL EXTENSION CALLED AS ESMTP]
+
+MUA (Mail User Agent): SMTP Client converts email to header and body
+MSA (Mail Submission Agent): Checks validity and origin of email [ALSO CALLED RELAY SERVER]
+MTA (Mail Transfer Agent): Software basis for sending and receiving emails [checks email for size/spam]
+Then checks IP addr of DESTINATION mail server
+
+AT DEST:
+MDA (Mail Delivery Agent): Transfers to dest mailbox
+Mailbox (POP3/IMAP)
+
+Encrypted Connection: TCP port 465
+
+DKIM (Domainkeys) & SPF (Sender Policy Framework): Suspicious emails rejected and quarentied
+
+AUTH-PLAIN extension for Authentication can be used safely after ESMTP's STARTTLS encrypt after EHLO
+
+Commands:
+telnet <ip> 25
+HELO <mail-server-domain : mail1.inlanefreight.htb>
+EHLO <mail-server-name : mail1 / domain>
+VRFY <random-string> [CHECK MISLEADING CONFIG]
+MAIL FROM: <mail>
+RCPT TO: <mail> NOTIFY=success,failure
+DATA
+.
+QUIT
+
+If web-proxy:
+	CONNECT <ip>:25 HTTP/1.0
+	
+Topic: IMAP/POP3
+
+IMAP [NFS of EMAILS] => Allows online mgmt of emails directly on remote server and supports folder strctures
+[NOT DONE IN POP3]
+POP3 => listing, retrieving, deleting emails as functions at email server
+
+
+
+
 
 
 
