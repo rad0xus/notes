@@ -1,4 +1,21 @@
-### PowerView by PowerSploit
+### PowerView (Powersploit)
+```mermaid
+flowchart LR
+    %% Node Styling
+    classDef default fill:#1f2937,stroke:#4b5563,stroke-width:2px,color:#fff;
+    classDef critical fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff;
+
+    A[Reconnaissance] --> B[Enumeration]
+    B --> C[Local Privilege Escalation]
+    C --> D[Admin Reconnaissance]
+    D --> E[Lateral Movement]
+    E --> F[Domain Admin]
+    F --> G[Cross-Domain]
+    G --> H[Persistence]
+
+    %% Apply highlight to critical milestone
+    class B critical;
+```
 - Used for enumeration of an AD-Object
 ```sh
 ..\PowerView.ps1
@@ -25,6 +42,12 @@ Get-DomainSID #SID history injection?
 - ticket = sid + rid + ntlm hash
 - exploiting sid history
 - kerbtgt hash (required for golden ticket attack) stored in NTDS.dit database (not in memory)
+
+### Weak point and privesc vector enum
+```sh
+Invoke-ACLScanner -ResolveGUIDs #ResolveGUIDs is crucial since Object-Perms like GenericAll are in cryptic-hex-like form
+Find-LocalAdminAccess
+```
 
 ### Core concepts
 - `\\SERVER\SHARE\PIPE` and under the hood works RPC

