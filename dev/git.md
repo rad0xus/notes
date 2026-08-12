@@ -122,3 +122,11 @@ The standard process for working with a team.
 4.  **Create Branch:** Team members **must** create a new branch for their specific tasks to avoid polluting the `main` code.
 5.  **Work & Commit:** Write code in the new branch and commit the changes.
 6.  **Push & Merge:** Push the branch to GitHub, inform the team, and the main developer will handle merging it into the central `main` codebase.
+
+### If overridden previous git commit with git add .
+- git pull --rebase origin main
+- git push origin main
+
+### If overridden with hard reset and want to get back lost work due to hardreset
+- git reflog #note the log
+- git reset --hard #log
