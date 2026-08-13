@@ -399,7 +399,7 @@ ps.exe -d \\dc01.warfare.corp cmd /c "C:\drev.exe"
 
 ---
 
-## 8. One-Line Critical Path (Memorise)
+## 8. Kill-Chain
 ```
 External nmap → 80.10 (privilege / Admin@962)
 → manual + linpeas → employee + john creds
