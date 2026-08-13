@@ -1,4 +1,4 @@
-# CRTA Notes – Complete Brain Dump (Zero Missing Points)
+# Red Team Kill Chain in Active Directory Environment
 
 ## 0. Ranges & Goal Map
 ```
