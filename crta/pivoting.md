@@ -106,4 +106,4 @@ nmap -sn 192.168.98.0/24
 - Keep both proxy and agent running
 - No proxychains needed after tunnel is up
 - Use normal nmap, cme, psexec, etc. directly against 192.168.98.x
-```
+
