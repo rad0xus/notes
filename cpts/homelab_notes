@@ -140,6 +140,9 @@ Commands: AUTH PLAIN, HELO, MAIL FROM, RCPT TO, DATA, RSET, VRFY, EXPN, NOOP, QU
 Labs:
 1. Perform Open Relay Attack
 
+RDP:
+Authentication
+xfreerdp3 /u:JohnDoe /d:CONTOSO /p:Password123! /v:[server][port]
 
 
 
