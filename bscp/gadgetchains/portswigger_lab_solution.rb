@@ -1,4 +1,6 @@
-# based on vakzz gadget chain on devcraft.io
+# Credits: https://devcraft.io/2022/04/04/universal-deserialisation-gadget-for-ruby-2-x-3-x.html
+# Author: inspired from vakzz built for portswigger labs solution
+require 'net/protocol'
 require 'base64'
 
 Gem::SpecFetcher
