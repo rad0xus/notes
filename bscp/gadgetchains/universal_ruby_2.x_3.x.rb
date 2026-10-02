@@ -1,3 +1,6 @@
+# Reference: https://www.elttam.com/blog/ruby-deserialization#introduction
+# Credits: Luke Jahnke
+
 #!/usr/bin/env ruby
 
 class Gem::StubSpecification
