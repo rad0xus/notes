@@ -25,8 +25,8 @@ TrackingId=xyz' AND (SELECT SUBSTRING(password,**2**,1) FROM users WHERE usernam
 ```
 
 #### Main Challenge:
-```mysql
-For more advanced users, the solution described here could be made more elegant in various ways. For example, instead of iterating over every character, you could perform a binary search of the character space. Or you could create a single Intruder attack with two payload positions and the cluster bomb attack type, and work through all permutations of offsets and character values.
-```
+
+**For more advanced users, the solution described here could be made more elegant in various ways. For example, instead of iterating over every character, you could perform a binary search of the character space. Or you could create a single Intruder attack with two payload positions and the cluster bomb attack type, and work through all permutations of offsets and character values.**
+
  
 
